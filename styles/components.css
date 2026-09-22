@@ -16,7 +16,10 @@
   font-weight: 600;
 }
 .sl-markdown-content :is(h1, h2):not(:where(.not-content *)) {
-  margin-top: 2.5rem;
+  margin-top: 3rem;
+}
+:root[data-has-hero] .sl-markdown-content h2:not(:where(.not-content *)) {
+  margin-top: 4rem;
 }
 .sl-markdown-content h1:not(:where(.not-content *)) {
   font-size: var(--sl-text-h1);
@@ -121,6 +124,9 @@ mobile-starlight-toc nav {
 .content-panel + .content-panel {
   border-top: none;
   padding-top: 0.5rem;
+}
+:root[data-has-hero] .sl-container > .sl-markdown-content {
+  margin-top: 4rem;
 }
 :root:not([data-has-sidebar]) .main-frame {
   overflow-x: clip;

@@ -201,6 +201,40 @@ mobile-starlight-toc nav {
   background-color: color-mix(in srgb, hsl(var(--card)) 60%, hsl(var(--muted)));
 }
 
+/* ─── Tabs ─── */
+
+/* Pill tabs, as archmax apps draw them: a transparent track flush with the content, the
+   selected tab a card-coloured pill, the others muted until hovered. */
+starlight-tabs [role="tablist"] {
+  gap: 0.25rem;
+  border-bottom: none;
+}
+starlight-tabs .tab > [role="tab"] {
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  box-shadow: none;
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  transition: background-color 0.15s, color 0.15s;
+}
+starlight-tabs .tab > [role="tab"]:hover {
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--foreground) / 0.05);
+}
+starlight-tabs .tab > [role="tab"][aria-selected="true"] {
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--card));
+}
+/* The dark theme's cards are darker than its page, so the pill lifts as the search does. */
+:root[data-theme="dark"] starlight-tabs .tab > [role="tab"][aria-selected="true"] {
+  background-color: hsl(var(--muted));
+}
+starlight-tabs .tablist-wrapper ~ [role="tabpanel"] {
+  margin-top: 0.75rem;
+}
+
 /* ─── Pagination ─── */
 
 .pagination-links a {

@@ -1,5 +1,6 @@
 ---
 import { Icon } from "@astrojs/starlight/components";
+import AxGround from "./AxGround.astro";
 
 const PAGE_TITLE_ID = "_top";
 const { data } = Astro.locals.starlightRoute.entry;
@@ -8,14 +9,11 @@ const subtitle = data.description;
 ---
 
 <section class="archmax-hero not-content">
-  <div class="archmax-hero__gradient" aria-hidden="true"></div>
+  <div class="archmax-hero__ground"><AxGround /></div>
   <div class="archmax-hero__inner">
     {
       tagline && (
-        <p class="archmax-hero__eyebrow">
-          <span class="archmax-hero__slashes">{"// "}</span>
-          <Fragment set:html={tagline} />
-        </p>
+        <p class="archmax-hero__eyebrow" set:html={tagline} />
       )
     }
     <h1 id={PAGE_TITLE_ID} data-page-title set:html={title} />
@@ -49,54 +47,33 @@ const subtitle = data.description;
 </section>
 
 <style>
+  /* The head of a home page: light butter, and in the dark theme ink with the mark cut large. */
   .archmax-hero {
+    --hero-ground: var(--ci-butter-light);
+    --hero-quiet: #544b38;
+    --hero-button: var(--ci-white);
+    --hero-button-hover: color-mix(in oklab, var(--ci-white) 70%, var(--ci-butter-light));
     position: relative;
     overflow: hidden;
     margin-inline: calc(50% - 50vw);
     margin-top: calc(-1 * (var(--sl-nav-height) + 1.5rem));
     padding: calc(var(--sl-nav-height) + clamp(3rem, 8vw, 6rem)) var(--sl-content-pad-x)
       clamp(3rem, 8vw, 6rem);
-    color: #000;
+    background-color: var(--hero-ground);
+    color: hsl(var(--foreground));
+  }
+  :global(:root[data-theme="dark"]) .archmax-hero {
+    --hero-ground: var(--ci-ink);
+    --hero-quiet: rgb(255 255 255 / 0.8);
+    --hero-button: rgb(255 255 255 / 0.12);
+    --hero-button-hover: rgb(255 255 255 / 0.18);
   }
 
-  .archmax-hero__gradient {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      -45deg,
-      var(--gradient-1),
-      var(--gradient-2),
-      var(--gradient-3),
-      var(--gradient-4),
-      var(--gradient-5),
-      var(--gradient-6),
-      var(--gradient-7),
-      var(--gradient-6),
-      var(--gradient-5),
-      var(--gradient-4),
-      var(--gradient-3),
-      var(--gradient-2),
-      var(--gradient-1)
-    );
-    background-size: 400% 400%;
+  .archmax-hero__ground {
+    display: none;
   }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .archmax-hero__gradient {
-      animation: archmax-flow 40s ease infinite;
-    }
-  }
-
-  @keyframes archmax-flow {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
+  :global(:root[data-theme="dark"]) .archmax-hero__ground {
+    display: block;
   }
 
   .archmax-hero__inner {
@@ -113,20 +90,20 @@ const subtitle = data.description;
     margin: 0;
     font-family: var(--sl-font-mono);
     font-size: var(--sl-text-base);
-    color: rgb(0 0 0 / 0.55);
-  }
-  .archmax-hero__slashes {
-    color: rgb(0 0 0 / 0.35);
+    letter-spacing: -0.04em;
+    color: var(--hero-quiet);
   }
 
   h1 {
     margin: 0;
     max-width: 22ch;
+    font-family: var(--sl-font-mono);
     font-size: clamp(var(--sl-text-4xl), calc(1rem + 4vw), var(--sl-text-6xl));
     line-height: 1.05;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    color: #000;
+    font-weight: var(--heading-weight);
+    letter-spacing: var(--heading-tracking);
+    text-wrap: balance;
+    color: inherit;
   }
 
   .archmax-hero__subtitle {
@@ -134,7 +111,7 @@ const subtitle = data.description;
     max-width: 42rem;
     font-size: var(--sl-text-lg);
     line-height: 1.6;
-    color: rgb(0 0 0 / 0.7);
+    color: var(--hero-quiet);
   }
 
   .archmax-hero__actions {
@@ -164,31 +141,10 @@ const subtitle = data.description;
     opacity: 0.9;
   }
   .archmax-hero__action--secondary {
-    background-color: rgb(0 0 0 / 0.08);
-    color: #000;
+    background-color: var(--hero-button);
+    color: inherit;
   }
   .archmax-hero__action--secondary:hover {
-    background-color: rgb(0 0 0 / 0.14);
-  }
-
-  :global(:root[data-theme="dark"]) .archmax-hero,
-  :global(:root[data-theme="dark"]) .archmax-hero h1,
-  :global(:root[data-theme="dark"]) .archmax-hero__action--secondary {
-    color: hsl(var(--foreground));
-  }
-  :global(:root[data-theme="dark"]) .archmax-hero__eyebrow {
-    color: hsl(var(--foreground) / 0.55);
-  }
-  :global(:root[data-theme="dark"]) .archmax-hero__slashes {
-    color: hsl(var(--foreground) / 0.35);
-  }
-  :global(:root[data-theme="dark"]) .archmax-hero__subtitle {
-    color: hsl(var(--foreground) / 0.7);
-  }
-  :global(:root[data-theme="dark"]) .archmax-hero__action--secondary {
-    background-color: hsl(var(--foreground) / 0.08);
-  }
-  :global(:root[data-theme="dark"]) .archmax-hero__action--secondary:hover {
-    background-color: hsl(var(--foreground) / 0.14);
+    background-color: var(--hero-button-hover);
   }
 </style>

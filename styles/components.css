@@ -1,14 +1,30 @@
 /*
- * archmax chrome for Starlight: borderless surfaces, pill navigation, semibold typography.
- * Rules are unlayered on purpose so they win over Starlight's `@layer starlight.*` styles
- * without `!important`.
+ * archmax chrome for Starlight: two grounds that take turns, borderless surfaces, headings in
+ * Geist Mono, pills for what is pressed. Rules are unlayered on purpose so they
+ * win over Starlight's `@layer starlight.*` styles without `!important`.
  */
+
+/* ─── Surfaces ─── */
+
+/* What lies on white is filled with mist, as what lies on mist is white (`brand/tokens.css`). */
+.card,
+.sl-link-card,
+.pagination-links a,
+.steps-strip > li > a,
+.screenshot-grid figure,
+dialog {
+  --secondary: var(--white-secondary);
+  --field: var(--white-field);
+  --muted: var(--white-muted);
+}
 
 /* ─── Typography ─── */
 
+h1#_top,
 .sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
-  letter-spacing: -0.025em;
-  font-weight: 600;
+  font-family: var(--sl-font-mono);
+  letter-spacing: var(--heading-tracking);
+  font-weight: var(--heading-weight);
 }
 .sl-markdown-content strong:not(:where(.not-content *)),
 .sl-markdown-content th:not(:where(.not-content *)),
@@ -28,13 +44,18 @@
 /* ─── Header ─── */
 
 .page > .header {
-  background-color: hsl(var(--background) / 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: hsl(var(--background) / 0.88);
+  backdrop-filter: blur(12px) saturate(1.5);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
   border-bottom: none;
 }
 .header .social-icons::after {
   display: none;
+}
+button.sl-menu-button {
+  box-shadow: none;
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--foreground));
 }
 
 /* ─── Search ─── */
@@ -43,22 +64,15 @@
   button[data-open-modal] {
     border-radius: 9999px;
     border: none;
-    background-color: hsl(var(--card));
+    background-color: hsl(var(--field));
     color: hsl(var(--muted-foreground));
-    transition: background-color 0.15s;
-  }
-  button[data-open-modal]:hover {
-    background-color: color-mix(in srgb, hsl(var(--card)) 60%, hsl(var(--muted)));
-  }
-  :root[data-theme="dark"] button[data-open-modal] {
-    background-color: hsl(var(--muted));
-  }
-  :root[data-theme="dark"] button[data-open-modal]:hover {
-    background-color: color-mix(in srgb, hsl(var(--muted)) 70%, hsl(var(--foreground)) 30%);
   }
 }
+#starlight__search {
+  --sl-search-corners: var(--radius);
+}
 dialog {
-  border-radius: 0.75rem;
+  border-radius: var(--radius-dialog);
   border: none;
 }
 #starlight__search .pagefind-ui__search-input {
@@ -81,13 +95,35 @@ dialog {
 .sidebar-content summary {
   padding: 0.35rem 0.75rem;
 }
-.sidebar-content .large {
-  font-size: var(--sl-text-base);
-  font-weight: 600;
+/* The label over a group of rows: small, in the headings' type, a step lighter than the rows. */
+.sidebar-content .top-level > li > details > summary {
+  color: color-mix(in srgb, hsl(var(--muted-foreground)) 88%, hsl(var(--background)));
+}
+.sidebar-content .top-level > li > details > summary:hover {
   color: var(--sl-color-white);
 }
+.sidebar-content .top-level > li > details > summary .large {
+  font-family: var(--sl-font-mono);
+  font-size: var(--sl-text-sm);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  color: inherit;
+}
+/* A group inside a group opens like a row and reads like one. */
+.sidebar-content ul ul .large {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--sl-color-gray-3);
+}
+.sidebar-content ul ul summary:hover .large {
+  color: var(--sl-color-white);
+}
+/* A page at the top level is a row too, on the rows' edge. */
+.sidebar-content .top-level > li > a {
+  margin-inline-start: 0.5rem;
+}
 .sidebar-content a {
-  border-radius: 9999px;
+  border-radius: var(--radius);
   padding: 0.35rem 0.75rem;
   color: var(--sl-color-gray-3);
   font-weight: 500;
@@ -97,13 +133,13 @@ dialog {
 .sidebar-content a:hover,
 .sidebar-content a:focus-visible {
   color: var(--sl-color-white);
-  background-color: hsl(var(--foreground) / 0.05);
+  background-color: var(--hover);
 }
 .sidebar-content a[aria-current="page"],
 .sidebar-content a[aria-current="page"]:hover,
 .sidebar-content a[aria-current="page"]:focus {
   color: var(--sl-color-white);
-  background-color: hsl(var(--muted));
+  background-color: hsl(var(--secondary));
   font-weight: 600;
 }
 
@@ -112,11 +148,31 @@ dialog {
 .right-sidebar {
   border-inline-start: none;
 }
+.right-sidebar h2 {
+  font-family: var(--sl-font-mono);
+  font-size: 0.9375rem;
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+}
 mobile-starlight-toc nav {
-  border-bottom: none;
+  border-block: none;
   background-color: hsl(var(--background) / 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+mobile-starlight-toc nav summary {
+  border-bottom: none;
+}
+mobile-starlight-toc nav .toggle,
+mobile-starlight-toc nav details[open] .toggle {
+  border: none;
+  border-radius: 9999px;
+  background-color: hsl(var(--field));
+}
+mobile-starlight-toc nav .dropdown {
+  border: none;
+  background-color: hsl(var(--popover));
 }
 
 /* ─── Content column ─── */
@@ -144,6 +200,15 @@ mobile-starlight-toc nav {
   text-decoration-color: currentColor;
 }
 
+/* ─── Tables: a hairline between the rows, fainter than any other line ─── */
+
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  border-bottom-color: hsl(var(--border) / 0.6);
+}
+.sl-markdown-content tbody tr:last-child td:not(:where(.not-content *)) {
+  border-bottom: 0;
+}
+
 /* ─── Inline code, blockquotes ─── */
 
 .sl-markdown-content code:not(:where(.not-content *)) {
@@ -159,7 +224,7 @@ mobile-starlight-toc nav {
 /* ─── Asides ─── */
 
 .starlight-aside {
-  border-radius: 0.75rem;
+  border-radius: var(--radius-card);
   border-inline-start: none;
   padding: 1rem 1.25rem;
 }
@@ -168,7 +233,7 @@ mobile-starlight-toc nav {
 
 .card {
   border: none;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-card);
   background-color: hsl(var(--card));
   padding: 1.5rem;
 }
@@ -194,11 +259,45 @@ mobile-starlight-toc nav {
 .sl-link-card {
   border: none;
   box-shadow: none;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-card);
   background-color: hsl(var(--card));
 }
 .sl-link-card:hover {
-  background-color: color-mix(in srgb, hsl(var(--card)) 60%, hsl(var(--muted)));
+  background-color: var(--card-hover);
+}
+.sl-markdown-content .sl-link-card a {
+  text-decoration: none;
+}
+
+/* ─── Tabs ─── */
+
+/* Pill tabs: a bare row without a track, a frame or a shadow, the chosen one filled with the
+   ground the row does not lie on, the others muted text. */
+starlight-tabs [role="tablist"] {
+  gap: 0.125rem;
+  border-bottom: none;
+}
+starlight-tabs .tab > [role="tab"] {
+  align-items: center;
+  min-height: 1.875rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  box-shadow: none;
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  transition: color 0.15s;
+}
+starlight-tabs .tab > [role="tab"]:hover {
+  color: hsl(var(--foreground));
+}
+starlight-tabs .tab > [role="tab"][aria-selected="true"] {
+  font-weight: 500;
+  color: hsl(var(--foreground));
+  background-color: hsl(var(--secondary));
+}
+starlight-tabs .tablist-wrapper ~ [role="tabpanel"] {
+  margin-top: 0.75rem;
 }
 
 /* ─── Pagination ─── */
@@ -206,13 +305,13 @@ mobile-starlight-toc nav {
 .pagination-links a {
   border: none;
   box-shadow: none;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-card);
   background-color: hsl(var(--card));
   color: var(--sl-color-gray-3);
   transition: background-color 0.15s;
 }
 .pagination-links a:hover {
-  background-color: color-mix(in srgb, hsl(var(--card)) 60%, hsl(var(--muted)));
+  background-color: var(--card-hover);
 }
 .pagination-links .link-title {
   font-size: var(--sl-text-lg);
@@ -242,13 +341,13 @@ mobile-starlight-toc nav {
   margin: 0;
   padding: 0.5rem;
   background-color: hsl(var(--card));
-  border-radius: 0.75rem;
+  border-radius: var(--radius-card);
 }
 .screenshot-grid figure img {
   display: block;
   width: 100%;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
 }
 .screenshot-grid figcaption {
   text-align: center;
@@ -290,13 +389,13 @@ mobile-starlight-toc nav {
   height: 100%;
   padding: 1.25rem;
   background-color: hsl(var(--card));
-  border-radius: 0.75rem;
+  border-radius: var(--radius-card);
   text-decoration: none;
   color: var(--sl-color-gray-2);
   transition: background-color 0.15s;
 }
 .steps-strip > li > a:hover {
-  background-color: color-mix(in srgb, hsl(var(--card)) 60%, hsl(var(--muted)));
+  background-color: var(--card-hover);
 }
 .steps-strip > li > a::before {
   content: "0" counter(step);

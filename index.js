@@ -24,7 +24,7 @@ export const THEME_COMPONENTS = {
 };
 
 export const THEME_EXPRESSIVE_CODE_STYLES = {
-  borderRadius: "0.75rem",
+  borderRadius: "1.125rem",
   borderWidth: "0px",
   codeBackground: "var(--sl-color-gray-6)",
   frames: {
@@ -40,7 +40,7 @@ const DEFAULTS = {
   website: "https://archmax.ai",
   imprint: "https://archmax.ai/imprint",
   privacy: "https://archmax.ai/privacy",
-  tagline: "The open-source semantic layer for powerful AI agents",
+  tagline: "Agentic workflows with process reliability and traceability, made in Germany.",
   copyrightHolder: "archmax",
 };
 

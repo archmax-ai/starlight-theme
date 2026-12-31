@@ -1,0 +1,37 @@
+---
+/**
+ * archmax's mark: a circle, a diagonal and a hook. On a light ground the three darken where they
+ * overlap; on a dark one they are stacked and the hook is white. Its colours are the `--mark-*`
+ * tokens, so it follows the theme and any `.archmax-dark` ground. Its height is its host's to set
+ * (2.12 : 1). Decorative: what holds it names archmax in words.
+ */
+---
+
+<svg
+  class="archmax-mark"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 212 100"
+  fill="none"
+  stroke-width="30"
+  aria-hidden="true"
+  focusable="false"
+>
+  <circle cx="50" cy="50" r="50" fill="var(--mark-circle)"></circle>
+  <path d="M118 -20L204 120" stroke="var(--mark-diagonal)"></path>
+  <path
+    d="M85 0L85 61A24 24 0 0 0 109 85L114.9 85A34 34 0 0 0 143.1 70L204 -20"
+    stroke="var(--mark-hook)"></path>
+</svg>
+
+<style>
+  .archmax-mark {
+    display: block;
+    flex-shrink: 0;
+    width: auto;
+    height: 1.25rem;
+    isolation: isolate;
+  }
+  .archmax-mark > * {
+    mix-blend-mode: var(--mark-blend);
+  }
+</style>

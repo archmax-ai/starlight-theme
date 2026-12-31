@@ -4,6 +4,8 @@ import LastUpdated from "virtual:starlight/components/LastUpdated";
 import Pagination from "virtual:starlight/components/Pagination";
 import { Icon } from "@astrojs/starlight/components";
 import options from "virtual:archmax-starlight-theme/options";
+import ArchmaxMark from "./ArchmaxMark.astro";
+import AxGround from "./AxGround.astro";
 
 const year = new Date().getFullYear();
 const websiteLabel = options.links.website.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -13,7 +15,6 @@ const links = [
   { label: "Imprint", href: options.links.imprint, external: false },
   { label: "Privacy", href: options.links.privacy, external: false },
 ].filter((link): link is { label: string; href: string; external: boolean } => link !== null);
-const palette = [1, 2, 3, 4, 5, 6, 7];
 ---
 
 <footer class="archmax-footer not-content">
@@ -24,9 +25,11 @@ const palette = [1, 2, 3, 4, 5, 6, 7];
   <Pagination />
 
   <div class="archmax-footer__brand archmax-dark">
+    <AxGround />
     <div class="archmax-footer__row">
       <div class="archmax-footer__identity">
         <p class="archmax-footer__wordmark" translate="no">
+          <ArchmaxMark />
           archmax
           {options.product && <span class="archmax-footer__product">{options.product}</span>}
         </p>
@@ -47,15 +50,9 @@ const palette = [1, 2, 3, 4, 5, 6, 7];
         }
       </nav>
     </div>
-    <div class="archmax-footer__bottom">
-      <div class="archmax-footer__palette" aria-hidden="true">
-        {palette.map((i) => <span style={`background-color: var(--ci-${i})`} />)}
-        <span class="archmax-footer__palette-label">ci-palette</span>
-      </div>
-      <p class="archmax-footer__copyright">
-        © {year} {options.copyrightHolder}. All rights reserved.
-      </p>
-    </div>
+    <p class="archmax-footer__copyright">
+      © {year} {options.copyrightHolder}. All rights reserved.
+    </p>
   </div>
 </footer>
 
@@ -82,24 +79,30 @@ const palette = [1, 2, 3, 4, 5, 6, 7];
     margin-inline-start: auto;
   }
 
+  /* Ink with the mark cut large, in both themes. */
   .archmax-footer__brand {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 2.5rem;
     margin-top: 2rem;
     padding: 2.5rem 2rem;
-    border-radius: 0.75rem;
-    background-color: hsl(var(--background));
+    border-radius: var(--radius-dialog);
+    background-color: var(--ci-ink);
     color: hsl(var(--foreground));
   }
-  :global(:root[data-theme="dark"]) .archmax-footer__brand {
-    background-color: hsl(var(--card));
+  .archmax-footer__brand > :not(:global(.archmax-ground)) {
+    position: relative;
   }
   :global(:root:not([data-has-sidebar])) .archmax-footer__brand {
     margin-inline: calc(50% - 50vw);
     border-radius: 0;
     padding-inline: max(var(--sl-content-pad-x), calc(50vw - var(--sl-content-width) / 2));
     padding-block: 4rem 3rem;
+    /* It ends the page: no strip of the page's ground beneath it. */
+    margin-bottom: calc(-1.5rem - 3vh);
   }
 
   .archmax-footer__row {
@@ -117,7 +120,7 @@ const palette = [1, 2, 3, 4, 5, 6, 7];
     font-size: var(--sl-text-base);
     font-weight: 600;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 0.5rem;
   }
   .archmax-footer__product {
@@ -150,31 +153,11 @@ const palette = [1, 2, 3, 4, 5, 6, 7];
     color: hsl(var(--foreground));
   }
 
-  .archmax-footer__bottom {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-  }
-  .archmax-footer__palette {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-  }
-  .archmax-footer__palette > span:not(.archmax-footer__palette-label) {
-    display: block;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 9999px;
-  }
-  .archmax-footer__palette-label,
   .archmax-footer__copyright {
     margin: 0;
     font-family: var(--sl-font-mono);
     font-size: var(--sl-text-sm);
+    letter-spacing: -0.04em;
     color: hsl(var(--muted-foreground));
-  }
-  .archmax-footer__palette-label {
-    margin-inline-start: 0.5rem;
   }
 </style>

@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   THEME_COMPONENTS,
@@ -86,5 +87,26 @@ describe("archmaxTheme", () => {
     const plugin = archmaxTheme({ product: "semantics" });
     expect(plugin.name).toBe("@archmax-ai/starlight-theme");
     expect(typeof plugin.hooks["config:setup"]).toBe("function");
+  });
+});
+
+describe("brand tokens", () => {
+  const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
+  const files = ["components", "styles"].flatMap((folder) =>
+    readdirSync(new URL(`./${folder}/`, import.meta.url)).map((name) => `./${folder}/${name}`),
+  );
+  const tokens = read("./brand/tokens.css");
+  const defined = (css: string) => new Set(css.match(/--[\w-]+(?=\s*:)/g));
+
+  it("defines every custom property the components and styles use", () => {
+    for (const file of files) {
+      const source = read(file);
+      const known = new Set([...defined(tokens), ...defined(source)]);
+      const missing = [...source.matchAll(/var\((--[\w-]+)\s*\)/g)]
+        .map(([, name]) => name!)
+        // Starlight's own: `--sl-*`.
+        .filter((name) => !name.startsWith("--sl-") && !known.has(name));
+      expect(missing, file).toEqual([]);
+    }
   });
 });

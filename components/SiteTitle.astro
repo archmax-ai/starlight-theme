@@ -2,6 +2,7 @@
 import { logos } from "virtual:starlight/user-images";
 import config from "virtual:starlight/user-config";
 import options from "virtual:archmax-starlight-theme/options";
+import ArchmaxMark from "./ArchmaxMark.astro";
 
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 const hasLogo = Boolean(config.logo && logos.dark);
@@ -29,9 +30,12 @@ const hasLogo = Boolean(config.logo && logos.dark);
         )}
       </>
     ) : (
-      <span class="wordmark" translate="no">
-        archmax
-      </span>
+      <>
+        <ArchmaxMark />
+        <span class="wordmark" translate="no">
+          archmax
+        </span>
+      </>
     )
   }
   {hasLogo && <span class="sr-only">{siteTitle}</span>}
@@ -46,9 +50,16 @@ const hasLogo = Boolean(config.logo && logos.dark);
 </a>
 
 <style>
+  /* One line high: where the header is too narrow for all of it, what does not fit wraps out of
+     sight whole, the version first, and no word is cut. */
   .site-title {
+    flex-wrap: wrap;
     align-items: center;
+    align-content: flex-start;
     gap: 0.5rem;
+    height: 1.5rem;
+    line-height: 1.5rem;
+    overflow: hidden;
     font-size: var(--sl-text-base);
     font-weight: 600;
     color: var(--sl-color-white);
@@ -56,10 +67,16 @@ const hasLogo = Boolean(config.logo && logos.dark);
     white-space: nowrap;
     min-width: 0;
   }
-  .site-title span {
-    overflow: hidden;
+  .site-title > * {
+    flex-shrink: 0;
+  }
+  @media (max-width: 30rem) {
+    .site-title {
+      column-gap: 0.3125rem;
+    }
   }
   .wordmark {
+    margin-inline-start: 0.125rem;
     letter-spacing: -0.01em;
   }
   .product-name {

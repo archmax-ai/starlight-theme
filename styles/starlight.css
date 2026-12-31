@@ -1,7 +1,6 @@
 /*
  * Maps Starlight's theme variables onto the archmax brand tokens.
  * The brand tokens flip between light and dark themselves, so one block covers both modes.
- * No color literals here except the semantic aside tints at the bottom.
  */
 
 :root {
@@ -34,37 +33,29 @@
   --sl-color-hairline-light: hsl(var(--border));
   --sl-color-hairline: hsl(var(--border));
   --sl-color-hairline-shade: hsl(var(--border));
-  --sl-color-backdrop-overlay: hsl(var(--foreground) / 0.4);
+  --sl-color-backdrop-overlay: var(--scrim);
+
+  --sl-shadow-sm: none;
+  --sl-shadow-md: var(--shadow-popup);
+  --sl-shadow-lg: var(--shadow-popup);
 
   accent-color: hsl(var(--ring));
 }
 
-/* Semantic aside tints, derived from the ci-palette. */
+/* Asides: what is worth knowing, what helps, what to look at and what goes wrong, each a wash of
+   the palette's colour for it with ink on it. */
+.starlight-aside {
+  --sl-color-asides-text-accent: hsl(var(--foreground));
+}
 .starlight-aside--note {
-  --sl-color-asides-text-accent: #3a5a7a;
-  background-color: rgba(194, 208, 228, 0.25);
+  background-color: color-mix(in oklab, var(--ci-sky) 24%, transparent);
 }
 .starlight-aside--tip {
-  --sl-color-asides-text-accent: #5b4d7a;
-  background-color: rgba(136, 120, 168, 0.18);
+  background-color: color-mix(in oklab, var(--ci-lavender) 24%, transparent);
 }
 .starlight-aside--caution {
-  --sl-color-asides-text-accent: #7a5b4d;
-  background-color: rgba(188, 161, 149, 0.25);
+  background-color: color-mix(in oklab, var(--ci-honey) 28%, transparent);
 }
 .starlight-aside--danger {
-  --sl-color-asides-text-accent: #7a3a3a;
-  background-color: rgba(180, 80, 80, 0.15);
-}
-:root[data-theme="dark"] .starlight-aside--note {
-  --sl-color-asides-text-accent: #a9bfd8;
-}
-:root[data-theme="dark"] .starlight-aside--tip {
-  --sl-color-asides-text-accent: #b7a9d3;
-}
-:root[data-theme="dark"] .starlight-aside--caution {
-  --sl-color-asides-text-accent: #d1b6a9;
-}
-:root[data-theme="dark"] .starlight-aside--danger {
-  --sl-color-asides-text-accent: #d18a8a;
+  background-color: color-mix(in oklab, var(--ci-coral) 28%, transparent);
 }

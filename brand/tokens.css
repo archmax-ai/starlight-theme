@@ -1,7 +1,10 @@
 /*
- * archmax brand tokens.
- * Values mirror the archmax website (archmax_website/src/app/globals.css) as HSL triplets.
- * This file has no framework dependency: only custom properties and font faces.
+ * archmax brand tokens: the primary identity of the CI (ink, lavender, coral, mist), as the
+ * archmax application draws it. The secondary identity (dark green and honey) is the website's
+ * alone and is not here.
+ *
+ * Semantic colours are HSL triplets, used as `hsl(var(--card))`. This file has no framework
+ * dependency: only custom properties and font faces.
  */
 
 @font-face {
@@ -20,80 +23,133 @@
   font-display: swap;
 }
 
-/* Light theme (default). Content surfaces are plain white, the page background is grey. */
+/* The palette, by the names of the brand board. Constant across themes. */
 :root {
-  --radius: 0.625rem;
-  --background: 0 0% 96%;
-  --foreground: 0 0% 8%;
-  --card: 0 0% 100%;
-  --card-foreground: 0 0% 8%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 8%;
-  --primary: 0 0% 0%;
-  --primary-foreground: 0 0% 100%;
-  --secondary: 257 12% 14%;
-  --secondary-foreground: 0 0% 98%;
-  --muted: 0 0% 92%;
-  --muted-foreground: 0 0% 40%;
-  --accent: 257 17% 93%;
-  --accent-foreground: 257 12% 36%;
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 0 0% 88%;
-  --input: 0 0% 88%;
-  --ring: 257 17% 55%;
+  --ci-ink: #1f1b2b;
+  --ci-lavender: #ad9be6;
+  --ci-coral: #eb9a8c;
+  --ci-white: #ffffff;
+  --ci-mist: #f3f2f6;
+  --ci-butter-light: #f8eecb;
+  --ci-butter: #efd78a;
+  --ci-honey: #ecc968;
+  --ci-sand: #e2a684;
+  --ci-rose: #e59aa3;
+  --ci-sky: #92b8ea;
 
   --font-sans: "Geist Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
 
-  /* ci-palette: constant across themes, used for the footer dots and categorical color. */
-  --ci-1: #8c987f;
-  --ci-2: #a69d85;
-  --ci-3: #bca195;
-  --ci-4: #c9a9ac;
-  --ci-5: #ccb4c5;
-  --ci-6: #c8c1d9;
-  --ci-7: #c2d0e4;
+  /* Headings: Geist Mono, regular and tight. */
+  --heading-weight: 400;
+  --heading-tracking: -0.06em;
 
-  /* Gradient stops: light palette on light, muted dark palette on dark. */
-  --gradient-1: var(--ci-1);
-  --gradient-2: var(--ci-2);
-  --gradient-3: var(--ci-3);
-  --gradient-4: var(--ci-4);
-  --gradient-5: var(--ci-5);
-  --gradient-6: var(--ci-6);
-  --gradient-7: var(--ci-7);
+  /* An element's corners say what it is: a field or a row, a card, a dialog or a large area.
+     Buttons, tabs, tags and the search are pills. */
+  --radius: 0.625rem;
+  --radius-card: 1.125rem;
+  --radius-dialog: 1.375rem;
 }
 
-/* Dark theme. Content surfaces are near black, the page background is dark grey. */
+/*
+ * Light theme (default). Two grounds: mist, which the page and the chrome around it are, and
+ * white, which lies on it. A control takes the ground it does not lie on, so each of the three
+ * fills has a value for either ground; `styles/components.css` gives a card the second set.
+ */
+:root {
+  --background: 255 25% 96.9%; /* #f6f5f9 */
+  --foreground: 255 22.9% 13.7%; /* ink */
+  --card: 0 0% 100%;
+  --card-foreground: 255 22.9% 13.7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 255 22.9% 13.7%;
+  --primary: 255 22.9% 13.7%;
+  --primary-foreground: 0 0% 100%;
+  --secondary-foreground: 255 22.9% 13.7%;
+  --muted-foreground: 256 9.7% 38.2%; /* #5d586b */
+  --accent: 255 66.7% 95.3%; /* a lavender wash */
+  --accent-foreground: 252 39.2% 49%; /* the mark's hook, #5f4cae: links */
+  --destructive: 4 60.7% 46.9%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 260 17.6% 90%; /* #e4e1ea */
+  --input: 260 17.6% 90%;
+  --ring: 254 60% 75.5%; /* lavender */
+
+  /* A quiet button, a chosen tab, the current row; what a person fills in; a chip, a code span. */
+  --mist-secondary: 0 0% 100%;
+  --mist-field: 0 0% 100%;
+  --mist-muted: 253 23.1% 92.4%; /* #e9e7f0 */
+  --white-secondary: 253 27.3% 93.5%; /* #eceaf3 */
+  --white-field: 255 18.2% 95.7%; /* #f3f2f6 */
+  --white-muted: 255 18.2% 95.7%;
+
+  /* The lilac the mist is made of. Hovered fills are mixed from it, never from ink. */
+  --tint: rgb(196 190 214);
+
+  --scrim: rgb(31 27 43 / 0.36);
+  --shadow-near: rgb(42 35 64 / 0.08);
+  --shadow-mid: rgb(42 35 64 / 0.28);
+  --shadow-far: rgb(42 35 64 / 0.45);
+
+  /* The mark on a light ground: three shapes that darken where they overlap. */
+  --mark-circle: #b9a8f0;
+  --mark-diagonal: #eb9a8c;
+  --mark-hook: #5f4cae;
+  --mark-blend: multiply;
+}
+
+/* Dark theme: the same two steps in ink. */
 :root[data-theme="dark"],
 .dark,
 .archmax-dark {
-  --background: 0 0% 12%;
-  --foreground: 0 0% 95%;
-  --card: 0 0% 4%;
-  --card-foreground: 0 0% 95%;
-  --popover: 0 0% 4%;
-  --popover-foreground: 0 0% 95%;
-  --primary: 257 17% 72%;
-  --primary-foreground: 257 12% 8%;
-  --secondary: 257 12% 14%;
-  --secondary-foreground: 0 0% 95%;
-  --muted: 0 0% 18%;
-  --muted-foreground: 0 0% 65%;
-  --accent: 257 12% 17%;
-  --accent-foreground: 257 17% 72%;
-  --destructive: 0 62% 54%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 0 0% 20%;
-  --input: 0 0% 20%;
-  --ring: 257 17% 65%;
+  --background: 255 24% 9.8%; /* #16131f */
+  --foreground: 255 25% 96.9%;
+  --card: 255 22.9% 13.7%; /* ink */
+  --card-foreground: 255 25% 96.9%;
+  --popover: 257 21.4% 16.5%; /* #262133 */
+  --popover-foreground: 255 25% 96.9%;
+  --primary: 0 0% 100%;
+  --primary-foreground: 255 22.9% 13.7%;
+  --secondary-foreground: 255 25% 96.9%;
+  --muted-foreground: 255 12.3% 68.2%; /* #a9a4b8 */
+  --accent: 256 18.7% 24.1%;
+  --accent-foreground: 254 69.8% 83.1%;
+  --destructive: 8 70% 70%;
+  --destructive-foreground: 255 22.9% 13.7%;
+  --border: 256 17.4% 21.4%;
+  --input: 256 17.4% 21.4%;
 
-  --gradient-1: #3b4035;
-  --gradient-2: #464238;
-  --gradient-3: #4f443f;
-  --gradient-4: #544748;
-  --gradient-5: #564c53;
-  --gradient-6: #54515b;
-  --gradient-7: #515760;
+  --mist-secondary: 255 20% 19.6%; /* #2d283c */
+  --mist-field: 254 22.1% 15.1%; /* #221e2f */
+  --mist-muted: 257 21.4% 16.5%; /* #262133 */
+  --white-secondary: 256 18.7% 24.1%; /* #383249 */
+  --white-field: 255 20% 19.6%;
+  --white-muted: 255 20% 19.6%;
+
+  --tint: #5f5873;
+
+  --scrim: rgb(8 6 12 / 0.6);
+  --shadow-near: rgb(0 0 0 / 0.3);
+  --shadow-mid: rgb(0 0 0 / 0.55);
+  --shadow-far: rgb(0 0 0 / 0.75);
+
+  /* The mark on a dark ground: the shapes are stacked and the hook is white. */
+  --mark-circle: #ad9be6;
+  --mark-hook: #ffffff;
+  --mark-blend: normal;
+}
+
+/* Derived from the values above, in both themes. */
+:root,
+.dark,
+.archmax-dark {
+  --secondary: var(--mist-secondary);
+  --field: var(--mist-field);
+  --muted: var(--mist-muted);
+  --hover: color-mix(in oklab, var(--tint) 20%, hsl(var(--background)));
+  --card-hover: color-mix(in oklab, var(--tint) 12%, hsl(var(--card)));
+  /* The one shadow, for what lies above other elements: a menu, a dialog. */
+  --shadow-popup:
+    0 1px 3px var(--shadow-near), 0 10px 26px -8px var(--shadow-mid),
+    0 24px 60px -28px var(--shadow-far);
 }
